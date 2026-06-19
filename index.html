@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>รพ.สต.นายาง | Smart Digital Health Center</title>
+<script src="cms-config.js"></script>
+<style>
+:root{
+  --primary:#0b74d1;--primary-dark:#07569b;--green:#06c755;--moph:#0f8a5f;
+  --bg:#f4fbff;--soft:#eaf6ff;--card:#ffffff;--text:#111827;--muted:#607085;
+  --border:#dbe8f3;--shadow:0 14px 38px rgba(8,59,112,.11);--radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff 0%,#f3fbff 45%,#fff 100%);color:var(--text);line-height:1.65}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,calc(100% - 32px));margin:auto}
+.top-strip{background:linear-gradient(90deg,var(--primary-dark),var(--moph));color:#fff;font-size:.9rem}
+.top-strip .container{display:flex;justify-content:space-between;gap:14px;padding:7px 0;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:13px;min-width:260px}
+.brand img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #e3f3ed}
+.brand h1{font-size:1.12rem;margin:0;font-weight:900;color:#0f172a;line-height:1.25}
+.brand p{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+.mobile-menu-btn{display:none;background:var(--primary);color:#fff;border:0;border-radius:14px;padding:10px 13px;font-weight:900;box-shadow:var(--shadow)}
+nav{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.nav-group{position:relative}
+.nav-main{display:inline-flex;align-items:center;gap:6px;padding:10px 13px;border-radius:999px;font-weight:900;color:#16324f;white-space:nowrap}
+.nav-main:hover,.nav-main.active{background:var(--primary);color:#fff}
+.dropdown{display:none;position:absolute;top:44px;left:0;min-width:230px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:8px;z-index:200}
+.dropdown a{display:block;padding:10px 12px;border-radius:13px;color:#111827;white-space:nowrap;font-weight:750}
+.dropdown a:hover{background:var(--soft);color:var(--primary-dark)}
+.nav-group:hover .dropdown{display:block}
+.phone-pill{background:#eef8ff;color:#07569b;padding:9px 13px;border-radius:999px;font-weight:1000;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(239,249,255,.96) 0%,rgba(239,249,255,.88) 45%,rgba(255,255,255,.72) 100%),url('hero-nayang-building.jpg') center/cover no-repeat;padding:56px 0 42px;border-bottom:1px solid var(--border)}
+.hero:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.12);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);padding:9px 15px;border-radius:999px;font-weight:900;color:#07569b}
+.hero h2{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.03;margin:18px 0 12px;color:var(--primary-dark)}
+.hero h2 span{color:var(--moph)}
+.hero p{font-size:1.13rem;color:#344256;max-width:650px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:15px;font-weight:950;margin:4px;border:0;box-shadow:var(--shadow);cursor:pointer}
+.primary{background:var(--primary);color:#fff}.line{background:var(--green);color:#fff}.white{background:#fff;color:#07569b}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.schedule-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.schedule{display:grid;gap:10px}
+.schedule div{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:850}
+.banner-grid,.quick,.services,.staff,.gallery,.downloads,.news,.kpi-grid{display:grid;gap:18px}
+.banner-grid{grid-template-columns:repeat(3,1fr)}
+.quick{grid-template-columns:repeat(5,1fr);margin-top:24px}
+.quick .card{padding:20px;text-align:center;transition:.2s}
+.quick .card:hover{transform:translateY(-4px)}
+.icon{font-size:2rem;background:linear-gradient(135deg,#eaf6ff,#eefdf6);width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 12px}
+section{padding:46px 0}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.section-title h2{margin:0;color:var(--primary-dark);font-size:1.9rem}
+.section-title p{margin:4px 0 0;color:var(--muted)}
+.news{grid-template-columns:2fr 1fr}
+.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.notice-list{display:grid;gap:12px}
+.services,.staff,.gallery{grid-template-columns:repeat(4,1fr)}
+.downloads{grid-template-columns:repeat(3,1fr)}
+.kpi-grid{grid-template-columns:repeat(5,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.center{text-align:center}
+img.cover{width:100%;height:165px;object-fit:cover;border-radius:18px;background:#eaf6ff}
+.staff img{width:114px;height:114px;border-radius:50%;object-fit:cover;background:#eaf6ff;border:4px solid #eef8ff}
+.date,.muted{color:var(--muted);font-size:.92rem}
+.file-badge{display:inline-block;background:#eaf6ff;color:#07569b;border-radius:999px;padding:4px 9px;font-size:.82rem;font-weight:900}
+.org-tab,.filter-btn{border:0;padding:10px 14px;border-radius:999px;background:#eaf6ff;color:#07569b;font-weight:900;cursor:pointer}
+.org-tab.active,.filter-btn.active{background:var(--primary);color:#fff}
+.org-image{width:100%;max-height:360px;object-fit:cover;border-radius:18px;background:#eaf6ff}
+.video-box{position:relative;width:100%;padding-top:56.25%;background:#eaf6ff;border-radius:18px;overflow:hidden}
+.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:linear-gradient(135deg,#053b78,#076db5);color:#fff;margin-top:30px;padding:36px 0}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.tools{position:fixed;left:14px;bottom:14px;display:flex;gap:8px;z-index:150}
+.tools a{padding:9px 13px;border-radius:999px;color:#fff;font-weight:950;box-shadow:var(--shadow)}
+.tools a:first-child{background:var(--primary)}.tools a:last-child{background:var(--green)}
+.chat{position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:var(--shadow);z-index:160}
+@media(max-width:1050px){
+  .mobile-menu-btn{display:inline-flex}
+  nav{display:none}
+  .nav-open nav{display:flex;position:absolute;top:88px;left:0;right:0;background:#fff;padding:14px 18px;border-bottom:1px solid var(--border);align-items:stretch;justify-content:flex-start}
+  .nav-open .nav-group{width:100%}
+  .nav-open .nav-main{width:100%;background:#eaf6ff}
+  .nav-open .dropdown{display:block;position:static;box-shadow:none;border:0;background:#f8fbff;margin:6px 0}
+}
+@media(max-width:900px){
+  .hero-grid,.news,.split,.footer-grid{grid-template-columns:1fr}
+  .banner-grid,.quick,.services,.staff,.gallery,.downloads,.kpi-grid,.news-list{grid-template-columns:repeat(2,1fr)}
+  .phone-pill{display:none}
+}
+@media(max-width:580px){
+  .banner-grid,.quick,.services,.staff,.gallery,.downloads,.kpi-grid,.news-list{grid-template-columns:1fr}
+  .brand h1{font-size:1rem}.brand img{width:54px;height:54px}
+  .hero{padding:36px 0}.tools{display:none}
+}
+
+/* V21 Image Fit Fix */
+.card{overflow:hidden}
+img.cover,.news img.cover,.gallery img.cover,.banner-grid img.cover,.downloads img.cover{
+  width:100%;
+  height:clamp(170px,22vw,240px);
+  object-fit:cover;
+  object-position:center;
+  border-radius:18px;
+  display:block;
+  background:#eaf6ff;
+}
+.banner-grid .card img.cover{height:clamp(180px,24vw,280px)}
+.gallery .card img.cover{height:220px}
+.staff img{
+  width:114px;
+  height:114px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  display:block;
+  margin:0 auto 12px;
+}
+.org-image{
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:18px;
+  display:block;
+}
+.hero .card{background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+@media(max-width:580px){
+  img.cover,.news img.cover,.gallery img.cover,.banner-grid img.cover{height:190px}
+}
+</style>
+</head>
+<body>
+<div class="top-strip"><div class="container"><span>🏥 รพ.สต.นายาง | Smart Digital Health Center</span><span id="topContact">☎ 055-822-385</span></div></div>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#home"><img id="logo" src="Logo.jpg"><div><h1 id="orgName">โรงพยาบาลส่งเสริมสุขภาพตำบลนายาง</h1><p id="orgSub">Nayang Subdistrict Health Promoting Hospital</p></div></a>
+    <button class="mobile-menu-btn" onclick="document.body.classList.toggle('nav-open')">☰ เมนู</button>
+    <nav id="mainNav"></nav>
+    <a class="phone-pill" id="phoneTop" href="tel:055822385">☎ 055-822-385</a>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">💙 Smart Digital Health Center</span>
+      <h2>รพ.สต.<span>นายาง</span></h2>
+      <p id="heroText">บริการสุขภาพใกล้บ้าน ดูแลด้วยหัวใจ ใช้เทคโนโลยีดิจิทัลเพื่อประชาชนตำบลนายาง</p>
+      <div id="heroButtons"></div>
+    </div>
+    <div class="card">
+      <div class="schedule-title"><h3>ตารางบริการหลัก</h3><span class="file-badge">อัปเดตจากหลังบ้าน</span></div>
+      <div class="schedule" id="scheduleList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="banners"><div class="container"><div id="bannerSlider" class="banner-grid"></div><div class="quick" id="quickLinks"></div></div></section>
+
+<section id="organization"><div class="container">
+  <div class="section-title"><div><h2>ข้อมูลหน่วยงาน</h2><p>ประวัติ วิสัยทัศน์ พันธกิจ ค่านิยม โครงสร้างองค์กร แผนที่ และช่องทางติดต่อ</p></div></div>
+  <div class="card" style="margin-bottom:18px"><div id="orgTabs" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div id="orgContent"></div>
+</div></section>
+
+<section id="news"><div class="container">
+  <div class="section-title"><div><h2>ข่าวสารและประกาศ</h2><p>ข่าวประชาสัมพันธ์ กิจกรรม และประกาศสำคัญ</p></div></div>
+  <div class="news"><div class="news-list" id="newsList"></div><div class="card"><h3>ประกาศ</h3><div class="notice-list" id="noticeList"></div></div></div>
+</div></section>
+
+<section id="services"><div class="container">
+  <div class="section-title"><div><h2>บริการประชาชน</h2><p>บริการสุขภาพปฐมภูมิและระบบออนไลน์</p></div></div>
+  <div class="services" id="serviceList"></div>
+</div></section>
+
+<section id="kpi"><div class="container">
+  <div class="section-title"><div><h2>Dashboard KPI</h2><p>ตัวชี้วัดสำคัญสำหรับผู้บริหาร</p></div></div>
+  <div class="kpi-grid" id="kpiList"></div>
+</div></section>
+
+<section id="staff"><div class="container">
+  <div class="section-title"><div><h2>บุคลากร</h2><p>ทีมเจ้าหน้าที่ผู้ให้บริการประชาชน</p></div></div>
+  <div class="staff" id="staffList"></div>
+</div></section>
+
+<section id="vhv"><div class="container">
+  <div class="section-title"><div><h2>ทำเนียบ อสม.ตำบลนายาง</h2><p>จำแนกตามหมู่ที่ 1 ถึง หมู่ที่ 7</p></div></div>
+  <div class="card" style="margin-bottom:18px"><div id="vhvFilters" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="staff" id="vhvList"></div>
+</div></section>
+
+<section id="apps"><div class="container">
+  <div class="section-title"><div><h2>AppScript เพื่อประชาชน</h2><p>รวมระบบออนไลน์ที่พัฒนาเพื่อประชาชนและ อสม.</p></div></div>
+  <div class="services" id="appList"></div>
+</div></section>
+
+<section id="eservice"><div class="container">
+  <div class="section-title"><div><h2>E-Service</h2><p>แบบฟอร์มและบริการออนไลน์</p></div></div>
+  <div class="services" id="eserviceList"></div>
+</div></section>
+
+<section id="videos"><div class="container">
+  <div class="section-title"><div><h2>วิดีโอ / สื่อสุขภาพ</h2><p>สื่อ YouTube และคลังความรู้สุขภาพ</p></div></div>
+  <div class="news-list" id="videoList"></div>
+</div></section>
+
+<section id="gallery"><div class="container">
+  <div class="section-title"><div><h2>กิจกรรม / รูปภาพ</h2><p>ภาพกิจกรรมล่าสุดของหน่วยบริการ</p></div></div>
+  <div class="gallery" id="galleryList"></div>
+</div></section>
+
+<section id="download"><div class="container">
+  <div class="section-title"><div><h2>ดาวน์โหลดเอกสาร</h2><p>เอกสาร แบบฟอร์ม และไฟล์บริการประชาชน</p></div></div>
+  <div class="downloads" id="downloadList"></div>
+</div></section>
+
+<section id="appointment"><div class="container split">
+  <div class="card"><h2>ระบบนัดหมายออนไลน์</h2><p>ประชาชนสามารถจองคิวและเลือกบริการได้</p><a class="btn primary" href="admin.html">จัดการนัดหมาย</a></div>
+  <div class="card"><h2>ระบบร้องเรียนออนไลน์</h2><p>รับเรื่องร้องเรียน/ข้อเสนอแนะ และติดตามสถานะ</p><a class="btn primary" href="admin.html">จัดการร้องเรียน</a></div>
+</div></section>
+</main>
+
+<footer><div class="container footer-grid" id="siteFooter"><div><h3>โรงพยาบาลส่งเสริมสุขภาพตำบลนายาง</h3><p>ตำบลนายาง อำเภอพิชัย จังหวัดอุตรดิตถ์</p></div><div><b>โทรศัพท์</b><br>055-822-385</div><div><b>ช่องทางออนไลน์</b><br>LINE OA / Facebook / Google Map</div></div></footer>
+<div class="tools"><a href="admin.html">หลังบ้าน</a><a href="setup.html">ตั้งค่า</a></div><div class="chat">💬</div>
+
+<script>
+const API=(window.NAYANG_CMS&&window.NAYANG_CMS.WEB_APP_URL)||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+function jsonp(url){return new Promise((res,rej)=>{const cb='cb_'+Date.now();window[cb]=d=>{res(d);delete window[cb];script.remove()};const script=document.createElement('script');script.src=url+(url.includes('?')?'&':'?')+'callback='+cb+'&_ts='+Date.now();script.onerror=()=>rej(new Error('โหลดข้อมูลไม่ได้'));document.body.appendChild(script);});}
+function activeDate(start,end){const t=new Date().toISOString().slice(0,10);return(!start||start<=t)&&(!end||end>=t)}
+function card(title,desc,img,date){return `<article class="card">${img?`<img class="cover" loading="lazy" src="${esc(img)}" onerror="this.style.display='none'">`:''}<h3>${esc(title)}</h3><p>${esc(desc||'')}</p>${date?`<div class="date">${esc(date)}</div>`:''}</article>`}
+function youtubeId(url){let s=String(url||''),m=s.match(/[?&]v=([^&]+)/)||s.match(/youtu\.be\/([^?&]+)/)||s.match(/embed\/([^?&]+)/);return m?m[1]:''}
+
+const ORG_V20=[
+ ['ข้อมูลหน่วยงาน','org_general','ข้อมูลหน่วยงาน'],['ประวัติ รพ.สต.','org_health_history','ประวัติ รพ.สต.นายาง'],['ประวัติตำบลนายาง','org_subdistrict_history','ประวัติตำบลนายาง'],['วิสัยทัศน์','org_vision','วิสัยทัศน์'],['พันธกิจ','org_mission','พันธกิจ'],['ค่านิยม','org_values','ค่านิยม'],['โครงสร้างองค์กร','org_structure','โครงสร้างองค์กร'],['บุคลากร','staff','บุคลากร'],['แผนที่','org_map','แผนที่'],['ช่องทางติดต่อ','org_contact','ช่องทางติดต่อ']
+];
+function orgRows(d,sheet,label){let r=(d[sheet]||[]).slice(); if(r.length)return r; return (d.organization_profile||[]).filter(x=>String(x.category||'')===String(label));}
+function renderOrganization(d,label){
+ const current=label||ORG_V20[0][0]; $('orgTabs').innerHTML=ORG_V20.map(([lab])=>`<button class="org-tab ${lab===current?'active':''}" onclick="renderOrganization(window.CMS_DATA,'${esc(lab)}')">${esc(lab)}</button>`).join('');
+ const item=ORG_V20.find(x=>x[0]===current)||ORG_V20[0]; const sheet=item[1], title=item[2]; let rows=orgRows(d,sheet,current).sort((a,b)=>Number(a.order||999)-Number(b.order||999));
+ if(sheet==='staff'){ $('orgContent').innerHTML=rows.length?`<div class="staff">${rows.map(x=>`<article class="card center"><img loading="lazy" src="${esc(x.image_url||'')}" onerror="this.src='Logo.jpg'"><h3>${esc(x.name||x.title||'')}</h3><p>${esc(x.position||x.content||'')}</p><div class="date">${esc(x.phone||'')}</div></article>`).join('')}</div>`:'<div class="card">ยังไม่มีข้อมูลบุคลากร</div>'; return; }
+ $('orgContent').innerHTML=rows.length?rows.map(x=>`<article class="card"><h2>${esc(x.title||title)}</h2>${x.image_url?`<img class="org-image" loading="lazy" src="${esc(x.image_url)}" onerror="this.style.display='none'">`:''}<p style="white-space:pre-line">${esc(x.content||x.description||'')}</p>${x.phone?`<p><b>โทร:</b> ${esc(String(x.phone))}</p>`:''}${x.email?`<p><b>Email:</b> ${esc(x.email)}</p>`:''}${x.line_url?`<p><a class="btn line" target="_blank" href="${esc(x.line_url)}">LINE OA</a></p>`:''}${x.facebook_url?`<p><a class="btn primary" target="_blank" href="${esc(x.facebook_url)}">Facebook</a></p>`:''}${x.map_url?`<p><a class="btn primary" target="_blank" href="${esc(x.map_url)}">เปิดแผนที่</a></p>`:''}${x.file_url?`<p><a class="btn white" target="_blank" href="${esc(x.file_url)}">ดาวน์โหลดเอกสาร</a></p>`:''}</article>`).join(''):`<article class="card"><h2>${esc(title)}</h2><p>ยังไม่มีข้อมูล กรุณาเพิ่มข้อมูลจากระบบหลังบ้าน</p></article>`;
+}
+function renderVhv(d,v='all'){const all=d.vhv_directory||[],vs=['all','1','2','3','4','5','6','7'];$('vhvFilters').innerHTML=vs.map(x=>`<button class="filter-btn ${v==x?'active':''}" onclick="renderVhv(window.CMS_DATA,'${x}')">${x==='all'?'ทั้งหมด':'หมู่ '+x}</button>`).join('');const list=v==='all'?all:all.filter(x=>String(x.village_no)===String(v));$('vhvList').innerHTML=list.map(x=>`<article class="card center"><img loading="lazy" src="${esc(x.image_url||'')}" onerror="this.src='Logo.jpg'"><h3>${esc(x.name)}</h3><p><b>${esc(x.role||'อสม.')}</b><br>หมู่ ${esc(x.village_no)} ${esc(x.village_name||'')}</p><div class="date">${esc(x.phone||'')}</div></article>`).join('')||'<div class="card">ยังไม่มีข้อมูล อสม.</div>'}
+function render(d){
+ window.CMS_DATA=d; const s=d.setting||{};
+ if(s.org_name)$('orgName').textContent=s.org_name;if(s.org_subtitle)$('orgSub').textContent=s.org_subtitle;if(s.logo_url)$('logo').src=s.logo_url;if(s.hero_text)$('heroText').textContent=s.hero_text;
+ if(s.phone){$('phoneTop').textContent='☎ '+String(s.phone);$('topContact').textContent='☎ '+String(s.phone);$('phoneTop').href='tel:'+String(s.phone).replace(/\D/g,'')}
+ const groups={};(d.menu_groups&&d.menu_groups.length?d.menu_groups:d.menus||[]).forEach(m=>{const g=m.group_name||'เมนู';(groups[g]=groups[g]||[]).push(m)});
+ $('mainNav').innerHTML=Object.keys(groups).map((g,i)=>`<div class="nav-group"><a class="nav-main ${i==0?'active':''}" href="${esc(groups[g][0].url||'#')}">${esc(groups[g][0].icon||'')} ${esc(g)}</a><div class="dropdown">${groups[g].map(m=>`<a href="${esc(m.url||'#')}">${esc(m.icon||'')} ${esc(m.label||m.title||g)}</a>`).join('')}</div></div>`).join('');
+ $('heroButtons').innerHTML=(d.hero_buttons||[]).map(b=>`<a class="btn ${esc(b.style||'primary')}" href="${esc(b.url||'#')}">${esc(b.label)}</a>`).join('');
+ $('scheduleList').innerHTML=(d.service_schedule||[]).map(x=>`<div><span>${esc(x.day)}</span><span>${esc(x.service)}</span></div>`).join('')||'<div><span>ทุกวันทำการ</span><span>บริการทั่วไป / ให้คำปรึกษา</span></div>';
+ $('bannerSlider').innerHTML=(d.banners||[]).filter(b=>activeDate(b.start_date,b.end_date)).slice(0,3).map(b=>card(b.title,b.subtitle,b.image_url,'')).join('');
+ $('quickLinks').innerHTML=(d.quick_links||[]).map(q=>`<a class="card center" href="${esc(q.url||'#')}"><div class="icon">${esc(q.icon||'🔗')}</div><b>${esc(q.title)}</b><br><small class="muted">${esc(q.subtitle)}</small></a>`).join('');
+ renderOrganization(d);
+ $('newsList').innerHTML=(d.news||[]).slice(0,4).map(n=>card(n.title,n.description,n.image_url,n.date)).join('');
+ $('noticeList').innerHTML=(d.notice||[]).slice(0,6).map(n=>`<div><b>${esc(n.title)}</b><br><span class="date">${esc(n.date||'')}</span><p>${esc(n.description||'')}</p></div>`).join('');
+ $('serviceList').innerHTML=(d.services||[]).map(x=>`<article class="card center"><div class="icon">${esc(x.icon||'🩺')}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><a class="btn primary" href="${esc(x.link||'#')}">รายละเอียด</a></article>`).join('');
+ $('kpiList').innerHTML=(d.kpi_dashboard||[]).map(k=>`<div class="card center"><div class="icon">${esc(k.icon||'📊')}</div><h2 style="margin:0;color:#0b74d1">${esc(k.value)}</h2><b>${esc(k.title)}</b><br><small>${esc(k.unit||'')}</small></div>`).join('');
+ $('staffList').innerHTML=(d.staff||[]).map(x=>`<article class="card center"><img loading="lazy" src="${esc(x.image_url||'')}" onerror="this.src='Logo.jpg'"><h3>${esc(x.name)}</h3><p>${esc(x.position)}</p><div class="date">${esc(x.phone||'')}</div></article>`).join('');
+ renderVhv(d,'all');
+ $('appList').innerHTML=(d.appscript_apps||[]).map(x=>`<article class="card center"><div class="icon">${esc(x.icon||'📱')}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><a class="btn primary" target="_blank" href="${esc(x.app_url||'#')}">เปิดใช้งาน</a>${x.manual_url?`<a class="btn white" target="_blank" href="${esc(x.manual_url)}">คู่มือ</a>`:''}</article>`).join('');
+ $('eserviceList').innerHTML=(d.eservices||[]).map(e=>`<article class="card center"><div class="icon">📝</div><h3>${esc(e.title)}</h3><p>${esc(e.description)}</p>${e.form_url?`<a class="btn primary" target="_blank" href="${esc(e.form_url)}">เปิดฟอร์ม</a>`:''}${e.file_url?`<a class="btn white" target="_blank" href="${esc(e.file_url)}">ดาวน์โหลด</a>`:''}</article>`).join('');
+ $('videoList').innerHTML=(d.videos||[]).map(v=>{const id=youtubeId(v.youtube_url);return `<article class="card">${id?`<div class="video-box"><iframe src="https://www.youtube.com/embed/${esc(id)}" allowfullscreen></iframe></div>`:''}<h3>${esc(v.title)}</h3><p>${esc(v.description)}</p><div class="date">${esc(v.category||'')}</div></article>`}).join('');
+ $('galleryList').innerHTML=(d.gallery||[]).slice(0,8).map(g=>card(g.title,g.description,g.image_url,g.date)).join('');
+ const files=d.file_manager&&d.file_manager.length?d.file_manager:d.download||[];
+ $('downloadList').innerHTML=files.map(f=>`<article class="card"><span class="file-badge">${esc(f.file_type||f.category||'ไฟล์')}</span><h3>📄 ${esc(f.title)}</h3><p>${esc(f.description)}</p><a class="btn primary" target="_blank" href="${esc(f.file_url||'#')}">ดาวน์โหลด</a><div class="date">ดาวน์โหลด: ${esc(f.download_count||'0')}</div></article>`).join('');
+ if(d.site_footer&&d.site_footer.length){const f=d.site_footer[0];$('siteFooter').innerHTML=`<div><h3>${esc(f.title||'รพ.สต.นายาง')}</h3><p>${esc(f.content||'')}</p></div><div><b>โทรศัพท์</b><br>${esc(f.phone||'055-822-385')}</div><div><b>ช่องทางออนไลน์</b><br>${esc(f.email||'')}<br>${f.line_url?`<a href="${esc(f.line_url)}">LINE OA</a>`:''}</div>`}
+}
+if(API)jsonp(API).then(render).catch(()=>{});
+</script>
+</body>
+</html>
